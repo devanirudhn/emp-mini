@@ -28,7 +28,7 @@ function EditEmployee() {
   const saveModifiedEmp = async (modifiedEmp) => {
     // console.log(modifiedEmp);
     //make HTTP PUT req
-    const res = await axios.put(`http://localhost:4000/emp-api/employees/${state._id}`, modifiedEmp);
+    const res = await axios.put(`${import.meta.env.VITE_API_BASE_URL}/emp-api/employees/${state._id}`, modifiedEmp);
     if (res.status === 200) {
       //navigate to ListOfEMps
       navigate("/list");
