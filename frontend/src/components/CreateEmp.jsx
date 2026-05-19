@@ -28,9 +28,16 @@ function CreateEmp() {
         //navigate to employees component programatically
         navigate("/list");
       } else {
-        let errorRes = await res.json();
-       // console.log("error responce is ", errorRes);
-        throw new Error(errorRes.reason);
+        let errorMessage = `Server error: ${res.status}`;
+        const contentType = res.headers.get("content-type");
+        if (contentType && contentType.includes("application/json")) {
+           let errorRes = await res.json();
+           errorMessage = errorRes.message || errorRes.reason || errorMessage;
+        } else {
+           let text = await res.text();
+           errorMessage = `Unexpected response: ${res.status} ${text.substring(0, 40)}...`;
+        }
+        throw new Error(errorMessage);
       }
     } catch (err) {
      // console.log("err in catch", err);
